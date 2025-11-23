@@ -1,6 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { SitemapModal } from './SitemapModal';
 
 export const Footer: React.FC = () => {
+  const [isSitemapOpen, setIsSitemapOpen] = useState(false);
+
   return (
     <footer className="bg-slate-900 text-slate-400 py-16 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -18,6 +21,14 @@ export const Footer: React.FC = () => {
               <li><a href="#network" className="hover:text-white text-yellow-500 font-medium transition-colors">科学加速 (必看)</a></li>
               <li><a href="#comparison" className="hover:text-white transition-colors">价格对比</a></li>
               <li><a href="#tutorials" className="hover:text-white transition-colors">教程中心</a></li>
+              <li>
+                <button 
+                    onClick={() => setIsSitemapOpen(true)}
+                    className="hover:text-white transition-colors text-left flex items-center"
+                >
+                    网站地图 (Sitemap)
+                </button>
+              </li>
             </ul>
           </div>
           <div>
@@ -54,6 +65,9 @@ export const Footer: React.FC = () => {
           &copy; {new Date().getFullYear()} AI 探索站. All rights reserved.
         </div>
       </div>
+      
+      {/* Sitemap Modal */}
+      <SitemapModal isOpen={isSitemapOpen} onClose={() => setIsSitemapOpen(false)} />
     </footer>
   );
 };
