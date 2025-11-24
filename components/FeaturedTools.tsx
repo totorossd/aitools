@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink, TriangleAlert } from 'lucide-react';
+import { ExternalLink, AlertTriangle } from 'lucide-react';
 import { CN_TOOLS, GLOBAL_TOOLS } from '../constants';
 
 export const FeaturedTools: React.FC = () => {
@@ -46,14 +46,14 @@ export const FeaturedTools: React.FC = () => {
       {/* Warning for Global Tab */}
       {activeTab === 'global' && (
         <div className="bg-amber-50 border-l-4 border-amber-500 p-5 mb-10 rounded-r-xl flex items-start animate-fade-in">
-          <TriangleAlert className="w-6 h-6 text-amber-500 mt-0.5 mr-4 flex-shrink-0" />
+          <AlertTriangle className="w-6 h-6 text-amber-500 mt-0.5 mr-4 flex-shrink-0" />
           <div>
             <h4 className="font-bold text-amber-800 text-lg mb-1">使用前必读</h4>
             <p className="text-sm text-amber-700 leading-relaxed">
               以下工具服务器均在海外，中国大陆网络无法直接访问。请务必配合{' '}
               <a href="#network" className="underline font-bold hover:text-amber-900 decoration-amber-500/50 hover:decoration-amber-900">
                 网络加速器 (如龙猫云/闪狐云)
-              </a>{' '}
+              </a>{' '} 
               使用，否则会出现无法登录或连接中断的情况。
             </p>
           </div>
